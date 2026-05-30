@@ -1,0 +1,51 @@
+{
+  "id": "tictactoe-files-test",
+  "adapter": "adapter.py",
+  "name": "Tic Tac Toe (files layout test)",
+  "description": "Minimal tic-tac-toe env to verify files/benchanything.json submission works.",
+  "tags": ["games", "tier1"],
+
+  "binding_vow": {
+    "version": "1.0.0",
+    "tier": "tier1",
+    "description": "Agent plays X on a 3x3 board (cells 0-8). Opponent plays random O. Win = reward 1.",
+
+    "observation_space": {
+      "type": "json",
+      "description": "{ \"board\": string[9], \"player\": \"X\", \"message\": string }"
+    },
+
+    "action_space": {
+      "type": "text",
+      "description": "Integer cell index 0-8"
+    },
+
+    "reward": {
+      "type": "binary",
+      "range": { "low": 0.0, "high": 1.0 },
+      "description": "1.0 if agent wins, else 0.0"
+    },
+
+    "episode": {
+      "max_steps": 9,
+      "deterministic_reset": true,
+      "supports_seed": true,
+      "parallel_episodes": 1,
+      "observability": "full"
+    },
+
+    "techniques": []
+  },
+
+  "scoring": {
+    "primary_metric": "win_rate",
+    "higher_is_better": true,
+    "metrics": [
+      {
+        "name": "win_rate",
+        "type": "episode_reward",
+        "aggregation": "pass_rate"
+      }
+    ]
+  }
+}
